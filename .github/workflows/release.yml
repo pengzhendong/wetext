@@ -9,7 +9,7 @@ on:
       upstream_ref:
         description: "WeTextProcessing commit or tag used to build models"
         required: true
-        default: "c3b4d88d11c5efef817881f7e515cbdd3a19d99b"
+        default: "b035c456ef4609bede1123d66439e3c98f7d16b4"
       upload_fsts:
         description: "Upload generated FSTs to ModelScope"
         required: true
