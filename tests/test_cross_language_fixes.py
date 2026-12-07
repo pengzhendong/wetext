@@ -42,6 +42,14 @@ def test_invalid_numeric_dates(lang, source):
 @pytest.mark.parametrize(
     "lang,operator,source,expected",
     [
+        ("en", "tn", "US$12.50", "twelve us dollars fifty cents"),
+        ("en", "tn", "$0.05", "five cents"),
+        ("en", "tn", "$0.01", "one cent"),
+        ("en", "tn", "$0.00", "zero dollars"),
+        ("zh", "tn", "110", "一百一十"),
+        ("zh", "tn", "拨打110", "拨打幺幺零"),
+        ("zh", "tn", "120急救", "幺二零急救"),
+        ("zh", "tn", "共120题", "共一百二十题"),
         ("ko", "tn", "1,000,000", "백만"),
         ("hi", "tn", "5%", "पाँच प्रतिशत"),
         ("fr", "tn", "(5)", "(cinq)"),

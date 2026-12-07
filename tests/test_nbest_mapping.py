@@ -71,7 +71,7 @@ class MappingTest(unittest.TestCase):
         result = Normalizer(lang="en", operator="tn").normalize_with_mapping("I paid $12.50.")
         payload = result.as_dict()
         self.assertEqual(payload["input"], "I paid $12.50.")
-        self.assertEqual(payload["output"], "I paid twelve point five dollars.")
+        self.assertEqual(payload["output"], "I paid twelve dollars fifty cents.")
         self.assertEqual(payload["mappings"][0]["token_type"], "money")
 
     def test_fix_contractions_is_incompatible_with_mapping(self):
