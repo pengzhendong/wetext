@@ -17,7 +17,7 @@ jobs:
       - name: Install runtime and grammar compiler
         run: |
           git clone https://github.com/wenet-e2e/WeTextProcessing.git /tmp/WeTextProcessing
-          git -C /tmp/WeTextProcessing checkout c3b4d88d11c5efef817881f7e515cbdd3a19d99b
+          git -C /tmp/WeTextProcessing checkout b035c456ef4609bede1123d66439e3c98f7d16b4
           python -m pip install -e . /tmp/WeTextProcessing pytest
       - name: Build all model variants
         run: PYTHONPATH=/tmp/WeTextProcessing python build_fsts.py
