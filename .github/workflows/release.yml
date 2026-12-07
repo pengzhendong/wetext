@@ -7,9 +7,9 @@ on:
         description: "Build version (e.g. 0.0.1)"
         required: true
       upstream_ref:
-        description: "WeTextProcessing commit or tag used to build models"
+        description: "WeTextProcessing branch, commit or tag (master uses the latest commit)"
         required: true
-        default: "b035c456ef4609bede1123d66439e3c98f7d16b4"
+        default: "master"
       upload_fsts:
         description: "Upload generated FSTs to ModelScope"
         required: true
@@ -30,7 +30,10 @@ jobs:
         run: |
           echo "${{ inputs.version }}" > VERSION
           git clone https://github.com/wenet-e2e/WeTextProcessing.git /tmp/WeTextProcessing
-          git -C /tmp/WeTextProcessing checkout "$UPSTREAM_REF"
+          git -C /tmp/WeTextProcessing checkout --detach "$UPSTREAM_REF"
+          upstream_sha=$(git -C /tmp/WeTextProcessing rev-parse HEAD)
+          echo "Building models from WeTextProcessing $upstream_sha"
+          echo "WeTextProcessing commit: $upstream_sha" >> "$GITHUB_STEP_SUMMARY"
           python -m pip install -U -e . /tmp/WeTextProcessing build modelscope-hub pytest setuptools twine wheel
           PYTHONPATH=/tmp/WeTextProcessing python build_fsts.py
           python -m pytest tests -q
